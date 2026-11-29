@@ -1,8 +1,50 @@
+/* directory page layout */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  background-color: #f4f6fa;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
-a {
-  color: #00B7FF;
+/* top navigation */
+.directory-nav {
+  background-color: #1e3a5f;
+  border-bottom: 3px solid #f59e0b;
+}
+/* splash hero section */
+.splash-banner {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2b547e 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(30, 58, 95, 0.15);
+}
+.splash-sidebox {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* cards and directory table */
+.directory-card {
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.directory-table thead {
+  background-color: #eef2f7;
+  color: #1e3a5f;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+.course-pill {
+  display: inline-block;
+  background-color: #e0ecff;
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+/* footer */
+.directory-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #dce3ec;
 }

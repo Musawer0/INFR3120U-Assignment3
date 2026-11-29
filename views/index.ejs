@@ -1,5 +1,68 @@
 <%- include('partials/header') %>
-<h1>CourseTrack - Assignment Directory</h1>
-<p>A web app for tracking university courses, assignments, and due dates.</p>
-<p><a href="/assignments">View Assignment Directory</a></p>
+
+<main class="container my-5 flex-grow-1">
+  <!-- splash hero -->
+  <section class="splash-banner p-4 p-md-5 rounded-3 mb-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark mb-2">INFR3120U | Online Directory</span>
+        <h1 class="display-5 fw-bold mb-3">CourseTrack Assignment Directory</h1>
+        <p class="lead mb-4">
+          Keep all of your university coursework, lab submissions, priorities, and upcoming deadlines organized in one live cloud directory powered by MongoDB Atlas.
+        </p>
+        <a href="/assignments" class="btn btn-primary btn-lg me-2 mb-2">
+          <i class="fas fa-table-list me-1"></i> Browse Directory
+        </a>
+        <a href="/assignments/add" class="btn btn-outline-light btn-lg mb-2">
+          <i class="fas fa-plus me-1"></i> Add Assignment
+        </a>
+      </div>
+      <div class="col-lg-4 mt-4 mt-lg-0 text-center">
+        <div class="splash-sidebox p-4 rounded-3">
+          <i class="fas fa-folder-tree fa-4x text-warning mb-3"></i>
+          <h5 class="mb-2">Cloud-Synced Records</h5>
+          <p class="small mb-0">
+            Every entry added, edited, or removed updates directly inside MongoDB Atlas in real time.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- features -->
+  <section class="row g-4">
+    <div class="col-md-4">
+      <div class="card directory-card h-100 p-3">
+        <div class="card-body">
+          <i class="fas fa-list-check fa-2x text-primary mb-3"></i>
+          <h5 class="card-title fw-bold">Public Course Directory</h5>
+          <p class="card-text text-muted">
+            View all assignments in a clean, structured table with course codes, due dates, priority levels, and completion status.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card directory-card h-100 p-3">
+        <div class="card-body">
+          <i class="fas fa-pen-to-square fa-2x text-success mb-3"></i>
+          <h5 class="card-title fw-bold">Quick Create &amp; Update</h5>
+          <p class="card-text text-muted">
+            Add new coursework entries in seconds and update progress status or notes whenever deadlines change.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card directory-card h-100 p-3">
+        <div class="card-body">
+          <i class="fas fa-database fa-2x text-info mb-3"></i>
+          <h5 class="card-title fw-bold">MongoDB &amp; Mongoose</h5>
+          <p class="card-text text-muted">
+            Backed by a Mongoose document schema and environment-protected cloud database credentials.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 <%- include('partials/footer') %>
