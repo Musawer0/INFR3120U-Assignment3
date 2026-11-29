@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+
+<h1>Assignment Directory</h1>
+
+<% if (assignments.length === 0) { %>
+  <p>No assignments found yet.</p>
+<% } else { %>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Course</th>
+      <th>Title</th>
+      <th>Due Date</th>
+      <th>Priority</th>
+      <th>Status</th>
+      <th>Notes</th>
+    </tr>
+    <% for (var i = 0; i < assignments.length; i++) { %>
+      <tr>
+        <td><%= assignments[i].courseCode %></td>
+        <td><%= assignments[i].title %></td>
+        <td><%= assignments[i].dueDate %></td>
+        <td><%= assignments[i].priority %></td>
+        <td><%= assignments[i].status %></td>
+        <td><%= assignments[i].notes %></td>
+      </tr>
+    <% } %>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>
