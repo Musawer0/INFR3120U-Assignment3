@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 var Assignment = require('../models/assignment');
 
-// show all assignments
+/* READ - Display public directory listing of all assignments from MongoDB */
 router.get('/', function(req, res, next) {
   Assignment.find()
     .then(function(assignmentList) {
@@ -16,13 +16,14 @@ router.get('/', function(req, res, next) {
       next(err);
     });
 });
-// show add form
+
+/* CREATE (Form) - Render the page to add a new assignment */
 router.get('/add', function(req, res, next) {
   res.render('assignments/add', {
     title: 'Add Assignment'
   });
 });
-// save new assignment
+/* CREATE (Submit) - Save new assignment document into MongoDB Atlas */
 router.post('/add', function(req, res, next) {
   var newAssignment = new Assignment({
     courseCode: req.body.courseCode,
@@ -41,7 +42,7 @@ router.post('/add', function(req, res, next) {
       next(err);
     });
 });
-// show edit form
+/* UPDATE (Form) - Find existing assignment by ID and display pre-filled edit form */
 router.get('/edit/:id', function(req, res, next) {
   var id = req.params.id;
   Assignment.findById(id)
@@ -56,7 +57,7 @@ router.get('/edit/:id', function(req, res, next) {
       next(err);
     });
 });
-// update assignment
+/* UPDATE (Submit) - Save edited assignment fields back to MongoDB */
 router.post('/edit/:id', function(req, res, next) {
   var id = req.params.id;
   Assignment.findByIdAndUpdate(id, {
@@ -75,7 +76,7 @@ router.post('/edit/:id', function(req, res, next) {
       next(err);
     });
 });
-// delete assignment
+/* DELETE - Remove selected assignment document by ID from MongoDB */
 router.post('/delete/:id', function(req, res, next) {
   var id = req.params.id;
   Assignment.findByIdAndDelete(id)
@@ -87,4 +88,5 @@ router.post('/delete/:id', function(req, res, next) {
       next(err);
     });
 });
+
 module.exports = router;
