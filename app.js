@@ -18,7 +18,7 @@ require('./config/passport')(passport);
 // Import route handlers
 var indexRouter = require('./routes/index');
 var assignmentsRouter = require('./routes/assignments');
-
+var authRouter = require('./routes/auth');
 var app = express();
 // needed for https callbacks on render
 app.set('trust proxy', 1);
@@ -44,9 +44,10 @@ app.use(function(req, res, next) {
   res.locals.user = req.user || null;
   next();
 });
-// Mount page and CRUD routes
+// Mount page, auth, and CRUD routes
 app.use('/', indexRouter);
 app.use('/assignments', assignmentsRouter);
+app.use('/auth', authRouter);
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
@@ -59,5 +60,4 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
-
 module.exports = app;

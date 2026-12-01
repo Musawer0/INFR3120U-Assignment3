@@ -2,6 +2,14 @@ var express = require('express');
 var router = express.Router();
 var Assignment = require('../models/assignment');
 
+// check if user is logged in before allowing create, update, or delete
+function requireAuth(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.redirect('/auth/login');
+}
+
 /* READ - Display public directory listing of all assignments from MongoDB */
 router.get('/', function(req, res, next) {
   Assignment.find()
@@ -18,13 +26,13 @@ router.get('/', function(req, res, next) {
 });
 
 /* CREATE (Form) - Render the page to add a new assignment */
-router.get('/add', function(req, res, next) {
+router.get('/add', requireAuth, function(req, res, next) {
   res.render('assignments/add', {
     title: 'Add Assignment'
   });
 });
 /* CREATE (Submit) - Save new assignment document into MongoDB Atlas */
-router.post('/add', function(req, res, next) {
+router.post('/add', requireAuth, function(req, res, next) {
   var newAssignment = new Assignment({
     courseCode: req.body.courseCode,
     title: req.body.title,
@@ -43,7 +51,7 @@ router.post('/add', function(req, res, next) {
     });
 });
 /* UPDATE (Form) - Find existing assignment by ID and display pre-filled edit form */
-router.get('/edit/:id', function(req, res, next) {
+router.get('/edit/:id', requireAuth, function(req, res, next) {
   var id = req.params.id;
   Assignment.findById(id)
     .then(function(assignmentToEdit) {
@@ -58,7 +66,7 @@ router.get('/edit/:id', function(req, res, next) {
     });
 });
 /* UPDATE (Submit) - Save edited assignment fields back to MongoDB */
-router.post('/edit/:id', function(req, res, next) {
+router.post('/edit/:id', requireAuth, function(req, res, next) {
   var id = req.params.id;
   Assignment.findByIdAndUpdate(id, {
     courseCode: req.body.courseCode,
@@ -77,7 +85,7 @@ router.post('/edit/:id', function(req, res, next) {
     });
 });
 /* DELETE - Remove selected assignment document by ID from MongoDB */
-router.post('/delete/:id', function(req, res, next) {
+router.post('/delete/:id', requireAuth, function(req, res, next) {
   var id = req.params.id;
   Assignment.findByIdAndDelete(id)
     .then(function() {

@@ -13,21 +13,28 @@
         <a href="/assignments" class="btn btn-primary btn-lg me-2 mb-2">
           <i class="fas fa-table-list me-1"></i> Browse Directory
         </a>
-        <a href="/assignments/add" class="btn btn-outline-light btn-lg mb-2">
-          <i class="fas fa-plus me-1"></i> Add Assignment
-        </a>
+        <% if (user) { %>
+          <a href="/assignments/add" class="btn btn-outline-light btn-lg mb-2">
+            <i class="fas fa-plus me-1"></i> Add Assignment
+          </a>
+        <% } else { %>
+          <a href="/auth/login" class="btn btn-outline-light btn-lg mb-2">
+            <i class="fas fa-right-to-bracket me-1"></i> Sign In to Manage
+          </a>
+        <% } %>
       </div>
       <div class="col-lg-4 mt-4 mt-lg-0 text-center">
         <div class="splash-sidebox p-4 rounded-3">
           <i class="fas fa-folder-tree fa-4x text-warning mb-3"></i>
           <h5 class="mb-2">Cloud-Synced Records</h5>
           <p class="small mb-0">
-            Every entry added, edited, or removed updates directly inside MongoDB Atlas in real time.
+            Browse all entries publicly, or sign in with Google or GitHub to create, update, and delete records in MongoDB Atlas.
           </p>
         </div>
       </div>
     </div>
   </section>
+
   <!-- features -->
   <section class="row g-4">
     <div class="col-md-4">
@@ -44,10 +51,10 @@
     <div class="col-md-4">
       <div class="card directory-card h-100 p-3">
         <div class="card-body">
-          <i class="fas fa-pen-to-square fa-2x text-success mb-3"></i>
-          <h5 class="card-title fw-bold">Quick Create &amp; Update</h5>
+          <i class="fas fa-shield-halved fa-2x text-success mb-3"></i>
+          <h5 class="card-title fw-bold">Google &amp; GitHub Auth</h5>
           <p class="card-text text-muted">
-            Add new coursework entries in seconds and update progress status or notes whenever deadlines change.
+            Create, edit, and delete actions are protected with Passport.js so only authenticated users can modify records.
           </p>
         </div>
       </div>
@@ -65,4 +72,5 @@
     </div>
   </section>
 </main>
+
 <%- include('partials/footer') %>
